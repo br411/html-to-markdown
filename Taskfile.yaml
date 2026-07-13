@@ -49,6 +49,10 @@ tasks:
       - task: rust:install
       - alef setup
       - command -v poly >/dev/null 2>&1 || brew install goldziher/tap/poly
+      - |
+        if [ ! -f poly.local.toml ]; then
+          printf '%s\n' '[hook_preferences]' 'channels = ["uvx"]' > poly.local.toml
+        fi
       - poly hooks install
 
   build:

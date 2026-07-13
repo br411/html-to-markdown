@@ -8,7 +8,7 @@
 - **Rust** 1.80+ (stable)
 - **uv** - Python package manager ([install](https://docs.astral.sh/uv/))
 - **Task** - Task runner ([install](https://taskfile.dev/))
-- **prek** - Pre-commit hooks (`uv tool install prek`)
+- **poly** - Pre-commit hooks ([install](https://github.com/Goldziher/poly#installation))
 
 ### JavaScript/TypeScript Development (Optional)
 
@@ -31,14 +31,16 @@ This will:
 
 1. Install Python dependencies with `uv sync`
 1. Build Rust extension with maturin
-1. Install prek hooks for commit linting and code quality
+1. Create an ignored `poly.local.toml` selecting the `uvx` hook channel if no local preferences exist
+1. Install poly hooks for commit linting and code quality
 
 ## Pre-commit hooks
 
-Install the git hooks with `task setup` (or `poly hooks install` directly). On
-every commit, poly runs lint, format, and file-safety checks plus `cargo clippy`;
-the commit-msg hook validates the message. Run all hooks manually with
-`poly hooks run pre-commit --all-files`.
+Install the git hooks with `task setup` (or `poly hooks install` directly). On first setup, the task
+creates an ignored `poly.local.toml` that selects `uvx`, which is provided by the required `uv`
+installation. Existing local hook preferences are preserved. On every commit, poly runs lint,
+format, and file-safety checks plus `cargo clippy`; the commit-msg hook validates the message.
+Run all hooks manually with `poly hooks run pre-commit --all-files`.
 
 ## Development Workflow
 
@@ -254,7 +256,7 @@ refactor: refactor code
 test: add tests
 ```
 
-Prek enforces this automatically via commitlint hook.
+Poly enforces this automatically via the commit-msg hook.
 
 ## Code Quality Standards
 
@@ -279,7 +281,7 @@ Prek enforces this automatically via commitlint hook.
 - **Tests**: vitest with coverage reporting
 - **Style**: 2-space indentation, trailing commas
 
-All Python/Rust checks run automatically via prek on commit.
+All Python/Rust checks run automatically via poly on commit.
 
 ## Pull Requests
 

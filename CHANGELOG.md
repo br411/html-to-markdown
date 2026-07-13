@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Make `task setup` create default machine-local Poly hook preferences before installing external
+  hooks, while preserving existing preferences.
+
 ## [3.8.3] - 2026-07-09
 
 ### Fixed
